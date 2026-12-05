@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lever Detective Challenge</title><style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#162638;--muted:#43566b;--teal:#08675e;--paper:#fff;--line:#ccd8df;--red:#ad342a;--green:#08675e;--gold:#f5bc51} body{margin:0;background:#f0f6f7;color:var(--ink);font:1rem/1.55 system-ui,sans-serif} main{max-width:67rem;margin:auto;padding:clamp(1rem,4vw,2.7rem)} h1,h2,h3,p{margin-top:0} h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:.6rem} h2{font-size:1.35rem;line-height:1.25;margin-bottom:.7rem} h3{font-size:1.05rem;margin-bottom:.35rem} .hero{background:#142f42;color:white;border-radius:1.25rem;padding:clamp(1.25rem,5vw,3rem);margin:1rem 0 1.25rem} .hero p:last-child,.panel p:last-child{margin-bottom:0} .eyebrow{color:#9ce6d9;font-weight:750;margin-bottom:.4rem} .panel{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.55rem);min-width:0} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem} .stack>*+*{margin-top:1rem} .row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center} button,.button,select{font:inherit;min-height:44px;border:1px solid #9eb4bf;border-radius:.65rem;background:white;color:var(--ink);padding:.48rem .75rem;font-weight:650} button,.button{cursor:pointer} .button{display:inline-flex;align-items:center;text-decoration:none} .primary{background:var(--teal);border-color:var(--teal);color:white} button:disabled{opacity:.5;cursor:default} a{color:var(--teal);font-weight:700} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a44e00;outline-offset:3px} .menu-link{display:inline-flex;align-items:center;min-height:44px} label{font-weight:650} input[type=range]{width:100%;height:44px;display:block;accent-color:var(--teal);margin:0} input[type=radio]{width:1.2rem;height:1.2rem;flex:none;accent-color:var(--teal)} .choice{display:flex;gap:.65rem;align-items:center;min-height:48px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.65rem;margin:.45rem 0;cursor:pointer} .choice:focus-within{outline:2px solid var(--teal)} .feedback{background:#e8f5f2;border-radius:.65rem;padding:.75rem 1rem;margin:1rem 0 0;min-height:3rem} .muted,small{color:var(--muted)} details summary{cursor:pointer;min-height:44px;display:list-item;padding:.6rem 0;font-weight:750} textarea{display:block;width:100%;min-height:6rem;font:inherit;padding:.65rem;border:1px solid #9eb4bf;border-radius:.6rem;margin:.4rem 0 .8rem} .data{font-variant-numeric:tabular-nums} table{border-collapse:collapse;width:100%;font-size:.94rem} th,td{text-align:left;padding:.42rem;border-bottom:1px solid var(--line)} .scroll{overflow-x:auto} .scroll table{min-width:31rem} .picture{font-size:2.7rem;text-align:center;background:#e9f5f4;border-radius:.7rem;padding:.65rem} .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem} .roles select{display:block;width:100%;padding:.35rem;font-size:.9rem} fieldset{border:0;padding:0;margin:0;min-width:0} legend{font-weight:750;margin-bottom:.4rem} .diagram{position:relative;min-height:218px;overflow:hidden;background:#e9f5f4;border-radius:.8rem} .rig{position:absolute;left:9%;right:9%;top:64%;height:12px;transform-origin:50% 50%;transition:transform .35s ease}.beam{position:absolute;inset:0;background:#26475b;border-radius:9px}.pivot{position:absolute;top:calc(64% + 5px);left:50%;transform:translateX(-50%);width:54px;height:42px;background:var(--gold);clip-path:polygon(50% 0,100% 100%,0 100%)} .marker{position:absolute;bottom:100%;width:clamp(24px,8vw,38px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch} .brick{height:8px;border-radius:2px;border-top:2px solid #ffffff70;background:var(--red);margin-top:1px}.effort .brick{background:var(--green)} .peg{height:6px;background:#203747;border-radius:4px 4px 0 0} .key{display:flex;justify-content:center;gap:.65rem 1rem;flex-wrap:wrap;font-size:.9rem;margin:.6rem 0} .key span::before{content:'';display:inline-block;width:.75rem;height:.75rem;border-radius:.18rem;background:var(--swatch);margin-right:.3rem} .art{position:relative;height:110px;background:#e9f5f4;border-radius:.7rem;margin-bottom:.8rem} .art .rig{transform:rotate(-8deg)} .art .pivot{height:28px;width:38px} .art .marker{width:36px}.case-beam{display:flex;justify-content:space-between;gap:.25rem;border-bottom:8px solid #26475b;padding:.5rem .2rem;text-align:center;margin:.5rem 0 .8rem}.case-beam span{flex:1;font-size:.9rem;font-weight:700} [hidden]{display:none!important}
+@media(max-width:43rem){.grid{grid-template-columns:1fr}} @media(prefers-reduced-motion:reduce){.rig{transition:none}}
+</style></head>
+<body><main><a class="menu-link" href="index.html">← Activity menu</a><header class="hero"><p class="eyebrow">P6 General Studies</p><h1>Lever Detective Challenge</h1><p>Solve five missions. Use the clues to explain how levers help us.</p></header>
+<section class="panel stack" aria-labelledby="missionTitle">
+<div class="row" style="justify-content:space-between"><strong id="progress"></strong><strong id="score" role="status">Score 0 / 5</strong></div>
+<h2 id="missionTitle" tabindex="-1"></h2>
+<form id="missionForm"><div id="mission"></div><button class="primary" id="check" type="submit">Check answer</button><div id="feedback" class="feedback" role="status">Choose an answer, then check it.</div></form>
+<div id="finish" hidden></div>
+<nav class="row" aria-label="Mission navigation"><button id="previous" type="button">Previous</button><button id="next" type="button" class="primary">Next mission</button><button id="restart" type="button">Restart challenge</button></nav>
+</section></main><script>
+const byId = id => document.getElementById(id);
+const missions = [
+  {
+    title:'Spot the lever',
+    prompt:'Which picture shows a simple machine with a beam that turns around a fixed point?',
+    choices:['⚖️ Seesaw','🛝 Slide','🛞 Wheel'],
+    correct:0,
+    clue:'Look for a beam that can tip around a support.',
+    answer:'A seesaw is a lever. Its beam turns around the support in the middle.'
+  },
+  {
+    title:'Label the lever',
+    intro:'A child pushes down on the right end to lift a box on the left.',
+    prompt:'Match each position to its job.',
+    roles:['Left end','Middle support','Right end'],
+    correct:['Load','Fulcrum','Effort'],
+    clue:'The load is what moves. The effort is the push. The fulcrum is where the beam turns.',
+    answer:'The box is the load, the middle support is the fulcrum, and the child’s push is the effort.'
+  },
+  {
+    title:'Sort the tools',
+    intro:'In a wheelbarrow, the load sits between the wheel and the handles. On a pair of chopsticks, your fingers press between the pivot and the tips.',
+    prompt:'Which tool uses less effort force than lifting its load directly?',
+    choices:['Just the wheelbarrow','Just the chopsticks','Both tools'],
+    correct:0,
+    clue:'Compare the distance from the pivot to the effort with the distance from the pivot to the load.',
+    answer:'The wheelbarrow saves force because the effort arm is longer than the load arm. Chopsticks help you grip food. Their effort arm is shorter than the load arm.'
+  },
+  {
+    title:'Find the best place to push',
+    intro:'You are lifting a rock with a bar. The rock and fulcrum stay in place. Each push goes straight down.',
+    picture:'<div class="case-beam" aria-hidden="true"><span>Rock</span><span>▲ Pivot</span><span>A</span><span>B</span><span>C</span></div>',
+    prompt:'Where would you push to lift the rock using the least force?',
+    choices:['A · 1 unit from the fulcrum','B · 2 units from the fulcrum','C · 3 units from the fulcrum'],
+    correct:2,
+    clue:'With the same push, a longer effort arm gives a bigger turning effect.',
+    answer:'Point C is farthest from the fulcrum. At C you can use less force, but your end of the bar moves farther for the same lift.'
+  },
+  {
+    title:'Explain what happened',
+    intro:'Four load bricks sit 3 units from the fulcrum. On the other side, two effort bricks sit 6 units from the fulcrum.',
+    prompt:'Does the load lift with two effort bricks? Explain why. What happens if you add one more effort brick?',
+    answer:'Two effort bricks balance the lever. Both sides have a turning effect of 12 (4 × 3 and 2 × 6). A third effort brick makes the effort effect 18, so the load lifts.'
+  }
+];
+const missionPanel = byId('mission');
+const form = byId('missionForm');
+const feedback = byId('feedback');
+const heading = byId('missionTitle');
+const check = byId('check');
+let index = 0;
+let records = missions.map(() => ({}));
+function render(moveFocus = false) {
+  const mission = missions[index];
+  const record = records[index];
+  const finished = !mission;
+  byId('score').textContent = 'Score ' + records.filter(entry => entry.solved).length + ' / 5';
+  byId('progress').textContent = finished ? 'Results' : 'Mission ' + (index + 1) + ' of 5';
+  heading.textContent = finished ? 'Case review' : mission.title;
+  form.hidden = finished;
+  byId('finish').hidden = !finished;
+  byId('previous').disabled = index === 0;
+  byId('next').hidden = finished;
+  byId('next').textContent = index === missions.length - 1 ? 'See results' : 'Next mission';
+  if (finished) {
+    const solved = records.filter(entry => entry.solved).length;
+    byId('finish').textContent = 'You solved ' + solved + ' of 5 missions. ' +
+      (solved === missions.length ? 'Case closed!' : 'Use Previous to revisit any mission and try again.');
+  } else {
+    let controls;
+    if (mission.choices) {
+      controls = '<fieldset><legend>' + mission.prompt + '</legend>' +
+        mission.choices.map((choice,i) => '<label class="choice"><input type="radio" name="choice" value="' + i + '"' +
+          (record.value === String(i) ? ' checked' : '') + '>' + choice + '</label>').join('') + '</fieldset>';
+    } else if (mission.roles) {
+      controls = '<fieldset><legend>' + mission.prompt + '</legend><div class="roles">' +
+        mission.roles.map((label,i) => '<label>' + label + '<select name="role' + i + '">' +
+          ['','Load','Fulcrum','Effort'].map(role => '<option value="' + role + '"' +
+          (record.value?.[i] === role ? ' selected' : '') + '>' + (role || 'Choose') + '</option>').join('') +
+          '</select></label>').join('') + '</div></fieldset>';
+    } else {
+      controls = '<label for="explanation">' + mission.prompt + '</label><textarea id="explanation" name="explanation"></textarea>' +
+        '<label class="choice" id="selfCheck" hidden><input type="checkbox" name="self">My answer explains both why it balances and why it lifts with one more brick.</label>';
+    }
+    missionPanel.innerHTML = (mission.intro ? '<p>' + mission.intro + '</p>' : '') + (mission.picture || '') + controls;
+    if (!mission.correct && !mission.choices) {
+      form.elements.explanation.value = record.value || '';
+      form.elements.self.checked = Boolean(record.solved);
+      byId('selfCheck').hidden = !record.revealed;
+    }
+    feedback.textContent = record.feedback || (mission.choices || mission.roles ? 'Choose an answer, then check it.' : 'Write your explanation, then compare it with the sample answer.');
+    check.textContent = mission.choices || mission.roles ? 'Check answer' : 'Show sample answer';
+  }
+  if (moveFocus) heading.focus();
+}
+form.addEventListener('input',event => {
+  const mission = missions[index];
+  const record = records[index];
+  if (mission.choices) record.value = form.elements.choice.value;
+  else if (mission.roles) record.value = mission.roles.map((_,i) => form.elements['role' + i].value);
+  else if (event.target.name === 'self') {
+    record.solved = event.target.checked;
+    byId('score').textContent = 'Score ' + records.filter(entry => entry.solved).length + ' / 5';
+  } else record.value = event.target.value;
+});
+form.addEventListener('submit',event => {
+  event.preventDefault();
+  const mission = missions[index];
+  const record = records[index];
+  if (mission.choices) {
+    const value = form.elements.choice.value;
+    if (value === '') { feedback.textContent = 'Choose one answer first.'; return; }
+    record.value = value;
+    record.solved = Number(value) === mission.correct;
+  } else if (mission.roles) {
+    const values = mission.roles.map((_,i) => form.elements['role' + i].value);
+    if (values.includes('')) { feedback.textContent = 'Choose a label for all three positions.'; return; }
+    record.value = values;
+    record.solved = values.every((value,i) => value === mission.correct[i]);
+  } else {
+    record.value = form.elements.explanation.value;
+    if (!record.value.trim()) { feedback.textContent = 'Write your idea before looking at the sample.'; return; }
+    record.revealed = true;
+    byId('selfCheck').hidden = false;
+  }
+  record.feedback = record.revealed ? 'Sample answer. ' + mission.answer :
+    (record.solved ? 'Correct! ' + mission.answer : 'Try again. ' + mission.clue);
+  feedback.textContent = record.feedback;
+  byId('score').textContent = 'Score ' + records.filter(entry => entry.solved).length + ' / 5';
+});
+byId('previous').addEventListener('click',() => { index--; render(true); });
+byId('next').addEventListener('click',() => { index++; render(true); });
+byId('restart').addEventListener('click',() => { index = 0; records = missions.map(() => ({})); render(true); });
+render();
+</script></body></html>

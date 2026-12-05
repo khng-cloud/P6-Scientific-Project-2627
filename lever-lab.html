@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Virtual LEGO Lever Lab</title><style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#162638;--muted:#43566b;--teal:#08675e;--paper:#fff;--line:#ccd8df;--red:#ad342a;--green:#08675e;--gold:#f5bc51} body{margin:0;background:#f0f6f7;color:var(--ink);font:1rem/1.55 system-ui,sans-serif} main{max-width:67rem;margin:auto;padding:clamp(1rem,4vw,2.7rem)} h1,h2,h3,p{margin-top:0} h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:.6rem} h2{font-size:1.35rem;line-height:1.25;margin-bottom:.7rem} h3{font-size:1.05rem;margin-bottom:.35rem} .hero{background:#142f42;color:white;border-radius:1.25rem;padding:clamp(1.25rem,5vw,3rem);margin:1rem 0 1.25rem} .hero p:last-child,.panel p:last-child{margin-bottom:0} .eyebrow{color:#9ce6d9;font-weight:750;margin-bottom:.4rem} .panel{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.55rem);min-width:0} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem} .stack>*+*{margin-top:1rem} .row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center} button,.button,select{font:inherit;min-height:44px;border:1px solid #9eb4bf;border-radius:.65rem;background:white;color:var(--ink);padding:.48rem .75rem;font-weight:650} button,.button{cursor:pointer} .button{display:inline-flex;align-items:center;text-decoration:none} .primary{background:var(--teal);border-color:var(--teal);color:white} button:disabled{opacity:.5;cursor:default} a{color:var(--teal);font-weight:700} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a44e00;outline-offset:3px} .menu-link{display:inline-flex;align-items:center;min-height:44px} label{font-weight:650} input[type=range]{width:100%;height:44px;display:block;accent-color:var(--teal);margin:0} input[type=radio]{width:1.2rem;height:1.2rem;flex:none;accent-color:var(--teal)} .choice{display:flex;gap:.65rem;align-items:center;min-height:48px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.65rem;margin:.45rem 0;cursor:pointer} .choice:focus-within{outline:2px solid var(--teal)} .feedback{background:#e8f5f2;border-radius:.65rem;padding:.75rem 1rem;margin:1rem 0 0;min-height:3rem} .muted,small{color:var(--muted)} details summary{cursor:pointer;min-height:44px;display:list-item;padding:.6rem 0;font-weight:750} textarea{display:block;width:100%;min-height:6rem;font:inherit;padding:.65rem;border:1px solid #9eb4bf;border-radius:.6rem;margin:.4rem 0 .8rem} .data{font-variant-numeric:tabular-nums} table{border-collapse:collapse;width:100%;font-size:.94rem} th,td{text-align:left;padding:.42rem;border-bottom:1px solid var(--line)} .scroll{overflow-x:auto} .scroll table{min-width:31rem} .picture{font-size:2.7rem;text-align:center;background:#e9f5f4;border-radius:.7rem;padding:.65rem} .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem} .roles select{display:block;width:100%;padding:.35rem;font-size:.9rem} fieldset{border:0;padding:0;margin:0;min-width:0} legend{font-weight:750;margin-bottom:.4rem} .diagram{position:relative;min-height:218px;overflow:hidden;background:#e9f5f4;border-radius:.8rem} .rig{position:absolute;left:9%;right:9%;top:64%;height:12px;transform-origin:50% 50%;transition:transform .35s ease}.beam{position:absolute;inset:0;background:#26475b;border-radius:9px}.pivot{position:absolute;top:calc(64% + 5px);left:50%;transform:translateX(-50%);width:54px;height:42px;background:var(--gold);clip-path:polygon(50% 0,100% 100%,0 100%)} .marker{position:absolute;bottom:100%;width:clamp(24px,8vw,38px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch} .brick{height:8px;border-radius:2px;border-top:2px solid #ffffff70;background:var(--red);margin-top:1px}.effort .brick{background:var(--green)} .peg{height:6px;background:#203747;border-radius:4px 4px 0 0} .key{display:flex;justify-content:center;gap:.65rem 1rem;flex-wrap:wrap;font-size:.9rem;margin:.6rem 0} .key span::before{content:'';display:inline-block;width:.75rem;height:.75rem;border-radius:.18rem;background:var(--swatch);margin-right:.3rem} .art{position:relative;height:110px;background:#e9f5f4;border-radius:.7rem;margin-bottom:.8rem} .art .rig{transform:rotate(-8deg)} .art .pivot{height:28px;width:38px} .art .marker{width:36px}.case-beam{display:flex;justify-content:space-between;gap:.25rem;border-bottom:8px solid #26475b;padding:.5rem .2rem;text-align:center;margin:.5rem 0 .8rem}.case-beam span{flex:1;font-size:.9rem;font-weight:700} [hidden]{display:none!important}
+@media(max-width:43rem){.grid{grid-template-columns:1fr}} @media(prefers-reduced-motion:reduce){.rig{transition:none}}
+</style></head>
+<body><main><a class="menu-link" href="index.html">← Activity menu</a><header class="hero"><p class="eyebrow">P6 General Studies</p><h1>Virtual LEGO Lever Lab</h1><p>Can you lift the load with fewer bricks? Make a prediction and try it.</p></header>
+<div class="grid">
+<section class="panel" aria-labelledby="setup"><h2 id="setup">Set up your lever</h2>
+<form id="lab">
+<div class="row"><label for="load">Load bricks</label><select id="load"><option>2</option><option selected>4</option><option>6</option></select></div>
+<label for="a">Load arm (A) · <output id="aValue" for="a">3</output> units</label><input id="a" type="range" min="1" max="6" value="3">
+<label for="b">Effort arm (B) · <output id="bValue" for="b">3</output> units</label><input id="b" type="range" min="1" max="6" value="3">
+<label for="effort">Effort bricks · <output id="effortValue" for="effort">4</output></label><input id="effort" type="range" min="0" max="12" value="4">
+<div class="row"><label for="prediction">My prediction</label><select id="prediction"><option value="">Choose if you like</option><option value="down">Load stays down</option><option value="balance">Lever balances</option><option value="lift">Load lifts</option></select></div>
+<div class="row" style="margin-top:.8rem"><button class="primary" type="submit">Test my lever</button><button type="reset">Reset experiment</button></div>
+</form></section>
+<section class="panel"><h2>Watch the lever</h2><div class="diagram" aria-hidden="true"><div class="pivot"></div><div class="rig" id="rig"><div class="beam"></div><div class="marker" id="loadStack"></div><div class="marker effort" id="effortStack"></div></div></div>
+<div class="key"><span style="--swatch:var(--red)">Load</span><span style="--swatch:var(--gold)">Fulcrum</span><span style="--swatch:var(--green)">Effort</span></div><div id="result" class="feedback data" role="status">Tap “Test my lever” to see what happens.</div></section>
+</div>
+<div class="grid" style="margin-top:1rem">
+<section class="panel"><h2>Try these challenges</h2><ol>
+<li>Lift 4 load bricks using fewer than 4 effort bricks.</li>
+<li>Make the beam balance. Then add 1 effort brick and test again.</li>
+<li>Keep 4 load bricks and a load arm of 3 units. Try effort arms of 2, 3 and 6 units. For each arm length, start with 0 effort bricks and add 1 at a time until the load first lifts. Compare your results.</li>
+<li>Lift 6 load bricks using only 2 effort bricks.</li></ol>
+<details><summary>How does it work?</summary><p>The fulcrum is the point where the beam turns. Each arm is the distance from the fulcrum to the bricks on that side.</p><p>Multiply the number of bricks by the arm length to compare the turning effects. Equal effects balance the beam. The load starts to lift when the effort side has the greater turning effect.</p><p>This model uses identical bricks and a light, rigid beam. It ignores friction. The tilt shows the direction the beam starts to turn.</p></details></section>
+<section class="panel"><h2>Trial record</h2><p>Test a setup, then save the result to compare it with your next trial.</p><button type="button" id="save" disabled>Save trial</button>
+<div class="scroll" tabindex="0" aria-label="Saved trials table"><table><thead><tr><th scope="col">Load bricks</th><th scope="col">Arm A</th><th scope="col">Arm B</th><th scope="col">Effort bricks</th><th scope="col">Result</th></tr></thead><tbody id="trials"></tbody></table></div><p id="trialStatus" role="status" class="muted">No saved trials yet.</p></section>
+</div></main><script>
+const byId = id => document.getElementById(id);
+const form = byId('lab');
+const result = byId('result');
+const save = byId('save');
+const trials = byId('trials');
+const outcomes = {down:'Load stays down',balance:'Lever balances',lift:'Load lifts'};
+let lastTrial;
+function setup() {
+  return ['load','a','b','effort'].map(id => Number(byId(id).value));
+}
+function drawStack(id, count, position) {
+  const stack = byId(id);
+  stack.style.left = position + '%';
+  stack.replaceChildren();
+  for(let i = 0; i < count; i++) {
+    const brick = document.createElement('i');
+    brick.className = 'brick';
+    stack.append(brick);
+  }
+  const peg = document.createElement('i');
+  peg.className = 'peg';
+  stack.append(peg);
+}
+function preview() {
+  const [load,a,b,effort] = setup();
+  byId('aValue').value = a;
+  byId('bValue').value = b;
+  byId('effortValue').value = effort;
+  drawStack('loadStack',load,50 - a * 7);
+  drawStack('effortStack',effort,50 + b * 7);
+  byId('rig').style.transform = 'rotate(0deg)';
+  result.textContent = 'Tap “Test my lever” to see what happens.';
+  save.disabled = true;
+  lastTrial = undefined;
+}
+function outcome(load,a,b,effort) {
+  const loadEffect = load * a;
+  const effortEffect = effort * b;
+  if (effortEffect === loadEffect) return 'balance';
+  return effortEffect > loadEffect ? 'lift' : 'down';
+}
+form.addEventListener('input',preview);
+form.addEventListener('submit',event => {
+  event.preventDefault();
+  const [load,a,b,effort] = setup();
+  const state = outcome(load,a,b,effort);
+  const angle = {down:-10,balance:0,lift:10}[state];
+  byId('rig').style.transform = 'rotate(' + angle + 'deg)';
+  const prediction = byId('prediction').value;
+  const note = prediction ? (prediction === state ? ' Your prediction was right.' : ' Compare this result with your prediction.') : '';
+  result.textContent = outcomes[state] + '. Load effect ' + load + ' × ' + a + ' = ' + load*a +
+    '. Effort effect ' + effort + ' × ' + b + ' = ' + effort*b + '.' + note;
+  lastTrial = [load,a,b,effort,outcomes[state]];
+  save.disabled = false;
+});
+save.addEventListener('click',() => {
+  if (!lastTrial || save.disabled) return;
+  const row = trials.insertRow();
+  lastTrial.forEach(value => { row.insertCell().textContent = value; });
+  byId('trialStatus').textContent = 'Trials saved: ' + trials.rows.length;
+  save.disabled = true;
+});
+form.addEventListener('reset',() => {
+  trials.replaceChildren();
+  byId('trialStatus').textContent = 'No saved trials yet.';
+  setTimeout(preview,0);
+});
+preview();
+</script></body></html>
